@@ -1,0 +1,16 @@
+# Entorno local
+.env
+.env.*
+!.env.example
+
+# Configuración y artefactos de Visual Studio / .NET
+.vs/
+.vscode/
+bin/
+obj/
+*.user
+*.suo
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
