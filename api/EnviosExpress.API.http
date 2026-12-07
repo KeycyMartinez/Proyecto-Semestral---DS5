@@ -1,0 +1,168 @@
+# =====================================================================
+# Pruebas rápidas de la API desde Visual Studio (abra este archivo y
+# pulse "Enviar solicitud" sobre cada petición). También se puede usar Swagger.
+# 1) Ejecute primero el LOGIN: el token queda guardado en {{login.response.body.$.Token}}
+# =====================================================================
+
+@api = http://localhost:5080
+@token = {{login.response.body.$.Token}}
+
+### 1. Iniciar sesión (admin / admin123 son los datos de prueba del script)
+# @name login
+POST {{api}}/api/auth/login
+Content-Type: application/json
+X-Cliente: Pruebas
+
+{
+  "NombreUsuario": "admin",
+  "Contrasena": "admin123"
+}
+
+### 2. Contraseña incorrecta -> 401 y queda "Login fallido" en la bitácora
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{
+  "NombreUsuario": "admin",
+  "Contrasena": "equivocada"
+}
+
+### 3. Sin token -> 401
+GET {{api}}/api/zonas
+
+### 4. Listar zonas
+GET {{api}}/api/zonas?soloActivas=true
+Authorization: Bearer {{token}}
+
+### 5. Crear zona (solo Admin)
+POST {{api}}/api/zonas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "Provincia": "Veraguas",
+  "Nombre": "Santiago",
+  "TarifaBase": 10.00,
+  "Activa": true
+}
+
+### 6. Validación: tarifa negativa -> 400 con mensaje
+POST {{api}}/api/zonas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "Provincia": "Veraguas",
+  "Nombre": "Sona",
+  "TarifaBase": -5
+}
+
+### 7. Remitentes con filtro
+GET {{api}}/api/remitentes?filtro=lopez
+Authorization: Bearer {{token}}
+
+### 8. Cédula duplicada -> 409
+POST {{api}}/api/remitentes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "Cedula": "8-701-1234",
+  "Nombre": "Prueba",
+  "Apellido": "Duplicada",
+  "Telefono": "6000-0000",
+  "Direccion": "Calle 1"
+}
+
+### 9. Eliminar remitente con envíos -> se DESACTIVA (baja lógica)
+DELETE {{api}}/api/remitentes/1
+Authorization: Bearer {{token}}
+
+### 10. Listado de envíos (vista vw_PanelEnvios)
+GET {{api}}/api/envios?estado=En tránsito
+Authorization: Bearer {{token}}
+
+### 11. Registrar envío (la API calcula el costo: 2.00 + 3 kg x 1.50 = 6.50)
+POST {{api}}/api/envios
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "IdRemitente": 2,
+  "IdDestinatario": 1,
+  "IdSucursalOrigen": 1,
+  "IdSucursalDestino": 1,
+  "IdServicio": 1,
+  "MontoContraEntrega": 0,
+  "Observaciones": "Prueba desde el archivo .http",
+  "Paquetes": [
+    { "Descripcion": "Ropa", "PesoKg": 2, "ValorDeclarado": 50, "Fragil": false },
+    { "Descripcion": "Zapatos", "PesoKg": 1, "ValorDeclarado": 40, "Fragil": false }
+  ]
+}
+
+### 12. Seguimiento por guía (acepta "7" o "EE-000007")
+GET {{api}}/api/seguimiento/7
+Authorization: Bearer {{token}}
+
+### 13. Movimiento NO permitido -> 400 (de "Intento fallido" no se puede pasar a "Entregado")
+POST {{api}}/api/seguimiento
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "IdEnvio": 7,
+  "EstadoAnterior": "Intento fallido",
+  "EstadoNuevo": "Entregado"
+}
+
+### 14. Rastreo público (sin token)
+GET {{api}}/api/rastreo/EE-000007
+
+### 15. Cotización inteligente (Panamá Centro -> David, Estándar, 3 kg)
+POST {{api}}/api/cotizaciones/calcular
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "IdSucursalOrigen": 1,
+  "IdZonaDestino": 7,
+  "IdServicio": 1,
+  "PesoKg": 3
+}
+
+### 16. Regla de cobertura: Mismo día a otra provincia -> 400
+POST {{api}}/api/cotizaciones/calcular
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "IdSucursalOrigen": 1,
+  "IdZonaDestino": 7,
+  "IdServicio": 3,
+  "PesoKg": 1
+}
+
+### 17. Catálogo de reportes
+GET {{api}}/api/reportes
+Authorization: Bearer {{token}}
+
+### 18. Reporte en JSON
+GET {{api}}/api/reportes/ingresos-sucursal?desde=2026-11-01&hasta=2026-12-31
+Authorization: Bearer {{token}}
+
+### 19. Reporte en PDF (en VS se ve la respuesta binaria; para guardarlo use la web o el escritorio)
+GET {{api}}/api/reportes/estados?formato=pdf
+Authorization: Bearer {{token}}
+
+### 20. Notificaciones automáticas
+GET {{api}}/api/notificaciones
+Authorization: Bearer {{token}}
+
+### 21. Bitácora (solo Admin)
+GET {{api}}/api/bitacora?accion=Login
+Authorization: Bearer {{token}}
+
+### 22. Panel
+GET {{api}}/api/dashboard
+Authorization: Bearer {{token}}

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    API REST de Envíos Express.
+    - ASP.NET Core Web API sobre .NET 10.
+    - Acceso a datos con ADO.NET (Microsoft.Data.SqlClient), sin Entity Framework.
+    - Es la ÚNICA pieza que se conecta directo a SQL Server.
+      Windows Forms y el sitio web la consumen por HTTP/JSON.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Desactivado a propósito para mantener el mismo estilo del proyecto de Windows Forms -->
+    <Nullable>disable</Nullable>
+    <RootNamespace>EnviosExpress.API</RootNamespace>
+    <!-- Permite guardar la clave de Google con "Administrar secretos de usuario" (no se sube a Git) -->
+    <UserSecretsId>enviosexpress-api-2026</UserSecretsId>
+    <!-- Genera el XML con los comentarios /// para que Swagger muestre las descripciones -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ADO.NET para SQL Server -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
+    <!-- Autenticación con token JWT -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+    <!-- Swagger: página para probar los endpoints -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+    <!-- Exportar reportes a Excel -->
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+    <!-- Exportar reportes a PDF (licencia Community, gratuita para uso académico) -->
+    <PackageReference Include="QuestPDF" Version="2024.12.3" />
+  </ItemGroup>
+
+</Project>
