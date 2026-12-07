@@ -1,27 +1,6 @@
 const listaSucursales = document.getElementById('lista-sucursales');
 const estadoSucursales = document.getElementById('estado-sucursales');
 
-function corregirTildes(texto) {
-  if (!texto) return texto;
-  return String(texto)
-    .replace(/\bPanama\b/g, 'Panamá')
-    .replace(/Arraijan/g, 'Arraiján')
-    .replace(/Colon/g, 'Colón')
-    .replace(/Chiriqui/g, 'Chiriquí')
-    .replace(/Diaz/g, 'Díaz')
-    .replace(/Cedeno/g, 'Cedeño')
-    .replace(/Obaldia/g, 'Obaldía')
-    .replace(/Via /g, 'Vía ')
-    .replace(/Americas/g, 'Américas')
-    .replace(/Bario/g, 'Barrio')
-    .replace(/Hector/g, 'Héctor')
-    .replace(/Duran/g, 'Durán')
-    .replace(/Pinzon/g, 'Pinzón')
-    .replace(/Oceano/g, 'Océano')
-    .replace(/Cocle/g, 'Coclé')
-    .replace(/Penonome/g, 'Penonomé');
-}
-
 async function cargarSucursales() {
   try {
     const respuesta = await fetch(`${API_URL}/api/sucursales/publicas`);
@@ -40,10 +19,10 @@ async function cargarSucursales() {
       const nombre = document.createElement('strong');
       const detalle = document.createElement('span');
 
-      nombre.textContent = corregirTildes(sucursal.Nombre);
+      nombre.textContent = sucursal.Nombre;
       detalle.textContent = [
-        corregirTildes(sucursal.Direccion),
-        corregirTildes(sucursal.Provincia)
+        sucursal.Direccion,
+        sucursal.Provincia
       ].filter(Boolean).join(' · ');
       if (sucursal.Telefono) {
         detalle.append(document.createTextNode(' · '));

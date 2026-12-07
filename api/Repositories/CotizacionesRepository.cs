@@ -8,7 +8,7 @@ namespace EnviosExpress.API.Repositories
     /// <summary>
     /// Guarda cada cotización con una COPIA de los valores usados (tarifa, precio por kg,
     /// tarifa por km, distancia...). Si mañana cambian las tarifas, la cotización emitida no cambia.
-    /// Requiere la tabla Cotizaciones (script BaseDeDatos/01_Cotizaciones.sql).
+    /// Requiere la tabla Cotizaciones creada por BaseDeDatos/EnviosExpress.sql.
     /// </summary>
     public class CotizacionesRepository
     {

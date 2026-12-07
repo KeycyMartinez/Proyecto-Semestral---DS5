@@ -175,12 +175,42 @@ CREATE TABLE SeguimientoEnvio (
 );
 GO
 
+CREATE TABLE Cotizaciones (
+    IdCotizacion         INT IDENTITY(1,1) PRIMARY KEY,
+    IdSucursalOrigen     INT           NOT NULL,
+    IdZonaDestino        INT           NOT NULL,
+    DireccionDestino     VARCHAR(200)  NULL,
+    IdServicio           INT           NOT NULL,
+    PesoTotalKg          DECIMAL(8,2)  NOT NULL,
+    DistanciaKm          DECIMAL(8,2)  NULL,
+    DuracionRutaMinutos  INT           NULL,
+    TarifaBaseAplicada   DECIMAL(8,2)  NOT NULL,
+    PrecioPorKgAplicado  DECIMAL(6,2)  NOT NULL,
+    TarifaKmAplicada     DECIMAL(6,2)  NOT NULL,
+    CostoCalculado       DECIMAL(10,2) NOT NULL,
+    FechaCotizacion      DATETIME      NOT NULL DEFAULT GETDATE(),
+    FechaRecepcion       DATETIME      NOT NULL,
+    FechaEntregaEstimada DATETIME      NOT NULL,
+    IdUsuario            INT           NOT NULL,
+    CONSTRAINT FK_Cotizaciones_Sucursales FOREIGN KEY (IdSucursalOrigen) REFERENCES Sucursales(IdSucursal),
+    CONSTRAINT FK_Cotizaciones_Zonas      FOREIGN KEY (IdZonaDestino)    REFERENCES Zonas(IdZona),
+    CONSTRAINT FK_Cotizaciones_Servicios  FOREIGN KEY (IdServicio)       REFERENCES TiposServicio(IdServicio),
+    CONSTRAINT FK_Cotizaciones_Usuarios   FOREIGN KEY (IdUsuario)        REFERENCES Usuarios(IdUsuario),
+    CONSTRAINT CK_Cotizaciones_Peso   CHECK (PesoTotalKg > 0),
+    CONSTRAINT CK_Cotizaciones_Montos CHECK (TarifaBaseAplicada >= 0 AND PrecioPorKgAplicado >= 0
+                                             AND TarifaKmAplicada >= 0 AND CostoCalculado >= 0),
+    CONSTRAINT CK_Cotizaciones_Ruta   CHECK ((DistanciaKm IS NULL OR DistanciaKm >= 0)
+                                             AND (DuracionRutaMinutos IS NULL OR DuracionRutaMinutos >= 0))
+);
+GO
+
 CREATE INDEX IX_Envios_Remitente    ON Envios(IdRemitente);
 CREATE INDEX IX_Envios_Destinatario ON Envios(IdDestinatario);
 CREATE INDEX IX_Envios_Repartidor   ON Envios(IdRepartidor);
 CREATE INDEX IX_Paquetes_Envio      ON Paquetes(IdEnvio);
 CREATE INDEX IX_Seg_Envio           ON SeguimientoEnvio(IdEnvio);
 CREATE INDEX IX_Bitacora_Usuario    ON Bitacora(IdUsuario);
+CREATE INDEX IX_Cotizaciones_Fecha  ON Cotizaciones(FechaCotizacion);
 GO
 
 /* ===================== VISTAS (listados con JOIN) ===================== */
@@ -271,7 +301,9 @@ INSERT INTO Sucursales (Nombre, IdZona, Direccion, Telefono, Encargado) VALUES
 ('Sucursal San Miguelito',    2, 'Av. Domingo Díaz, Local 14',          '300-2000', 'Marcos Herrera'),   -- 2
 ('Sucursal Costa del Este',   3, 'Av. Centenario, Plaza Mar, Local 3',  '300-3000', 'Diana Cedeño'),      -- 3
 ('Sucursal Arraiján',         4, 'Vía Panamericana, Centro Comercial',  '300-4000', 'Julio Arosemena'),  -- 4
-('Sucursal David',            7, 'Av. Obaldía, Local 22',               '300-5000', 'Carolina Vega');    -- 5
+('Sucursal David',            7, 'Av. Obaldía, Local 22',               '300-5000', 'Carolina Vega'),    -- 5
+('Sucursal La Chorrera',      5, N'Av. de las Américas, Plaza Central, Local 8', '300-5500', 'Patricia Morales'), -- 6
+('Sucursal Colón',            6, N'Calle 11 y Ave. Central, Local 5',   '300-6000', 'Carlos Mendoza');   -- 7
 GO
 
 INSERT INTO Repartidores (Nombre, Apellido, Cedula, Telefono, Vehiculo, IdSucursal) VALUES
@@ -397,6 +429,8 @@ UPDATE Sucursales SET Nombre = CASE IdSucursal
     WHEN 3 THEN N'Sucursal Costa del Este'
     WHEN 4 THEN N'Sucursal Arraiján'
     WHEN 5 THEN N'Sucursal David'
+    WHEN 6 THEN N'Sucursal La Chorrera'
+    WHEN 7 THEN N'Sucursal Colón'
     ELSE Nombre
 END;
 
@@ -411,6 +445,8 @@ UPDATE Sucursales SET
         WHEN 2 THEN N'Av. Domingo Díaz, Local 14'
         WHEN 4 THEN N'Vía Panamericana, Centro Comercial'
         WHEN 5 THEN N'Av. Obaldía, Local 22'
+        WHEN 6 THEN N'Av. de las Américas, Plaza Central, Local 8'
+        WHEN 7 THEN N'Calle 11 y Ave. Central, Local 5'
         ELSE Direccion
     END,
     Encargado = CASE IdSucursal

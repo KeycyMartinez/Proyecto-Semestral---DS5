@@ -27,10 +27,7 @@ Erick Castillo
 ## Cómo ejecutarlo
 
 ### 1. Crear la base de datos
-Ejecute en SQL Server Management Studio (o Azure Data Studio), en este orden:
-
-1. `BaseDeDatos/EnviosExpress.sql` (crea la base `EnviosExpressDB` con sus datos de prueba).
-2. `BaseDeDatos/01_Cotizaciones.sql` (tabla de cotizaciones).
+Ejecute `BaseDeDatos/EnviosExpress.sql` en SQL Server Management Studio (o Azure Data Studio). Crea la base `EnviosExpressDB`, sus tablas y los datos de prueba, incluidas las cotizaciones.
 
 Si la base ya existe, elimínela antes: `DROP DATABASE EnviosExpressDB;`
 
