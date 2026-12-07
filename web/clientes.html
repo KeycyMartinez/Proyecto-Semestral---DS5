@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clientes | Envíos Express</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <script src="js/config.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/clientes.js" defer></script>
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="fila">
+      <a class="marca" href="panel.html"><img src="img/logo.png" alt="" width="40" height="40">Envíos Express</a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="panel.html">Panel</a></li>
+          <li><a href="clientes.html" aria-current="page">Clientes</a></li>
+          <li><a href="destinatarios.html">Destinatarios</a></li>
+          <li><a href="envios.html">Envíos</a></li>
+          <li><a href="rastreo.html">Rastreo</a></li>
+        </ul>
+      </nav>
+      <div class="sesion">
+        <span id="nombre-usuario"></span>
+        <button id="btn-salir" type="button" class="btn btn-chico">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>Clientes (remitentes)</h1>
+
+    <section class="panel" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Registrar cliente</h2>
+      <form id="form-cliente" novalidate>
+        <div class="campos">
+          <label for="cedula">Cédula
+            <input id="cedula" name="cedula" maxlength="20" placeholder="8-123-456" required>
+          </label>
+          <label for="telefono">Teléfono
+            <input id="telefono" name="telefono" type="tel" maxlength="15" pattern="[0-9+\- ]+" placeholder="6300-1111" required>
+          </label>
+          <label for="nombre">Nombre
+            <input id="nombre" name="nombre" maxlength="50" required>
+          </label>
+          <label for="apellido">Apellido
+            <input id="apellido" name="apellido" maxlength="50" required>
+          </label>
+          <label for="correo">Correo (opcional)
+            <input id="correo" name="correo" type="email" maxlength="80">
+          </label>
+          <label for="direccion">Dirección
+            <input id="direccion" name="direccion" maxlength="150" required>
+          </label>
+          <label class="opcion ancho"><input id="activo" name="activo" type="checkbox" checked> Cliente activo</label>
+        </div>
+        <p id="estado-cliente" class="estado" role="status"></p>
+        <div class="acciones">
+          <button id="btn-guardar" type="submit" class="btn btn-primario">Guardar cliente</button>
+          <button id="btn-cancelar" type="button" class="btn" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Listado de clientes</h2>
+      <form id="form-busqueda" class="busqueda" role="search">
+        <label class="opcion" for="filtro">
+          <input id="filtro" type="search" placeholder="Buscar por nombre, apellido o cédula" aria-label="Buscar clientes">
+        </label>
+        <button type="submit" class="btn">Buscar</button>
+      </form>
+      <div class="tabla-scroll">
+        <table class="apilada">
+          <caption>Clientes registrados en el sistema</caption>
+          <thead><tr><th scope="col">Cédula</th><th scope="col">Nombre</th><th scope="col">Teléfono</th><th scope="col">Correo</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="lista-clientes"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">🚚 Envíos Express · Conectando destinos en todo Panamá</footer>
+</body>
+</html>

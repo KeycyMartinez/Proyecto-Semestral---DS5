@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Envíos | Envíos Express</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <script src="js/config.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/envios.js?v=2" defer></script>
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="fila">
+      <a class="marca" href="panel.html"><img src="img/logo.png" alt="" width="40" height="40">Envíos Express</a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="panel.html">Panel</a></li>
+          <li><a href="clientes.html">Clientes</a></li>
+          <li><a href="destinatarios.html">Destinatarios</a></li>
+          <li><a href="envios.html" aria-current="page">Envíos</a></li>
+          <li><a href="rastreo.html">Rastreo</a></li>
+        </ul>
+      </nav>
+      <div class="sesion">
+        <span id="nombre-usuario"></span>
+        <button id="btn-salir" type="button" class="btn btn-chico">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>Envíos</h1>
+    <section class="panel" aria-labelledby="titulo-registro">
+      <h2 id="titulo-registro">Registrar envío</h2>
+      <form id="form-envio" novalidate>
+        <div class="campos">
+          <label for="remitente">Remitente
+            <select id="remitente" required><option value="">Seleccione…</option></select>
+          </label>
+          <label for="destinatario">Destinatario
+            <select id="destinatario" required><option value="">Seleccione…</option></select>
+          </label>
+          <label for="origen">Sucursal de origen
+            <select id="origen" required><option value="">Seleccione…</option></select>
+          </label>
+          <label for="destino">Sucursal de destino
+            <select id="destino" required><option value="">Seleccione…</option></select>
+          </label>
+          <label for="servicio">Servicio
+            <select id="servicio" required><option value="">Seleccione…</option></select>
+          </label>
+          <label for="contra">Monto contra entrega (B/.)
+            <input id="contra" type="number" min="0" step="0.01" value="0">
+          </label>
+          <label class="ancho" for="obs">Observaciones (opcional)
+            <input id="obs" maxlength="200">
+          </label>
+        </div>
+        <h3>Paquetes</h3>
+        <fieldset class="paquete-nuevo">
+          <legend>Datos del paquete</legend>
+          <div class="campos-paquete">
+            <label for="p-desc">Descripción
+              <input id="p-desc" maxlength="100">
+            </label>
+            <label for="p-peso">Peso (kg)
+              <input id="p-peso" type="number" min="0.01" max="9999.99" step="0.01">
+            </label>
+            <label for="p-valor">Valor (B/.)
+              <input id="p-valor" type="number" min="0" step="0.01" value="0">
+            </label>
+            <label class="fragil"><input id="p-fragil" type="checkbox"> Frágil</label>
+            <button type="button" id="btn-agregar" class="btn">Agregar paquete</button>
+          </div>
+        </fieldset>
+
+        <div class="tabla-scroll">
+          <table class="apilada" aria-label="Paquetes del envío">
+            <thead><tr><th scope="col">Selección</th><th scope="col">Descripción</th><th scope="col">Peso</th><th scope="col">Valor</th><th scope="col">Frágil</th></tr></thead>
+            <tbody id="paquetes"></tbody>
+          </table>
+        </div>
+        <div class="acciones">
+          <button type="button" id="btn-quitar" class="btn btn-peligro" disabled>Quitar paquete seleccionado</button>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" id="btn-registrar" class="btn btn-primario">Registrar envío</button>
+        </div>
+        <p id="estado-registro" class="estado" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Consultar envíos</h2>
+      <form id="form-filtros" class="filtros" role="search">
+        <label for="filtro">Buscar
+          <input id="filtro" type="search" placeholder="Guía, remitente o destinatario">
+        </label>
+        <label for="estado-filtro">Estado
+          <select id="estado-filtro"><option value="">Todos los estados</option></select>
+        </label>
+        <label for="desde">Desde
+          <input id="desde" type="date">
+        </label>
+        <label for="hasta">Hasta
+          <input id="hasta" type="date">
+        </label>
+        <div class="acciones">
+          <button type="submit" class="btn btn-primario">Buscar</button>
+          <button type="button" id="btn-limpiar" class="btn">Limpiar</button>
+        </div>
+      </form>
+      <p id="estado-envios" class="estado" role="status"></p>
+      <div class="tabla-scroll">
+        <table class="apilada" aria-label="Envíos registrados">
+          <thead><tr><th scope="col">Guía</th><th scope="col">Fecha</th><th scope="col">Remitente</th><th scope="col">Destinatario</th><th scope="col">Costo</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="lista-envios"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detalle" aria-labelledby="detalle-titulo">
+    <h2 id="detalle-titulo">Detalle del envío</h2>
+    <div id="detalle-contenido"></div>
+    <form method="dialog"><button class="btn">Cerrar</button></form>
+  </dialog>
+
+  <footer class="pie">🚚 Envíos Express · Conectando destinos en todo Panamá</footer>
+</body>
+</html>

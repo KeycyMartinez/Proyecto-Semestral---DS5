@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Envíos Express | Rastrea tu envío</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <script src="js/config.js" defer></script>
+  <script src="js/inicio.js?v=2" defer></script>
+  <script src="js/menu.js" defer></script>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="fila">
+      <a class="marca" href="panel.html"><img src="img/logo.png" alt="" width="40" height="40">Envíos Express</a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#sucursales">Sucursales</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="sesion solo">
+        <a class="btn btn-chico" href="login.html">Iniciar sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sin-limite">
+    <section class="banner" aria-labelledby="titulo">
+      <div class="banner-interior">
+        <h1 id="titulo">Bienvenido a Envíos Express</h1>
+        <p class="lema">Del mostrador a la puerta de tu destinatario, con cada paso a la vista.</p>
+        <form class="busqueda" role="search" action="rastreo.html" method="get">
+          <label class="opcion" for="guia">
+            <input id="guia" name="guia" type="search" maxlength="12" placeholder="EE-000001" aria-label="Número de guía" required>
+          </label>
+          <button type="submit" class="btn btn-primario">Rastrear</button>
+        </form>
+        <p class="nota">Escribe el número de guía de tu comprobante para ver en qué etapa va.</p>
+      </div>
+      <div class="codigo" aria-hidden="true"></div>
+    </section>
+
+    <div class="contenedor">
+      <section aria-labelledby="servicios">
+        <h2 id="servicios">Nuestros servicios de envío</h2>
+        <dl class="cifras tres">
+          <div><dt>Estándar</dt><dd>3 días</dd></div>
+          <div><dt>Express</dt><dd>1 día</dd></div>
+          <div><dt>Mismo día</dt><dd>Hoy</dd></div>
+        </dl>
+      </section>
+
+      <div class="dos-col" style="margin-top:2rem">
+        <section class="panel" aria-labelledby="como-funciona">
+          <h2 id="como-funciona">Cómo funciona</h2>
+          <ol class="pasos">
+            <li>Lleva tu paquete a cualquiera de nuestras sucursales.</li>
+            <li>Te entregamos una guía con el formato EE-000000.</li>
+            <li>Escríbela arriba para ver cada etapa del envío.</li>
+            <li>Tu destinatario lo recibe en la dirección indicada.</li>
+          </ol>
+        </section>
+
+        <section class="panel" aria-labelledby="sucursales">
+          <h2 id="sucursales">Nuestras sucursales</h2>
+          <p class="intro">Llama a la sucursal más cercana o pasa por ella.</p>
+          <p id="estado-sucursales" class="estado" role="status">Cargando sucursales…</p>
+          <ul class="sucursales" id="lista-sucursales"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="pie pie-contacto" id="contacto">
+    <div class="contenido">
+      <h2>Contacto</h2>
+      <p>Casa Matriz Panamá Centro · Calle 50, Edificio EE, Planta Baja</p>
+      <p>Teléfono: <a href="tel:3001000">300-1000</a></p>
+      <p>¿Buscas tu paquete? <a href="rastreo.html">Rastréalo con tu número de guía</a>.</p>
+      <small>🚚 Envíos Express · Conectando destinos en todo Panamá</small>
+    </div>
+  </footer>
+</body>
+</html>

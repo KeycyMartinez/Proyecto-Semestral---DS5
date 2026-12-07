@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | Envíos Express</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <script src="js/config.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+
+<body>
+  <main>
+    <section class="etiqueta" aria-labelledby="titulo">
+      <div style="text-align: center;">
+        <img class="logo-login" src="img/logo.png" alt="" width="80">
+        <h1 id="titulo">Envíos Express</h1>
+      </div>
+      <p>Ingrese con su usuario de empleado.</p>
+      <form id="form-login" novalidate>
+        <div class="campos">
+          <label class="ancho" for="usuario">Usuario
+            <input id="usuario" name="usuario" maxlength="30" autocomplete="username">
+            <small id="error-usuario" class="error-campo"></small>
+          </label>
+          <label class="ancho" for="contrasena">Contraseña
+            <input id="contrasena" name="contrasena" type="password" autocomplete="current-password">
+            <small id="error-contrasena" class="error-campo"></small>
+          </label>
+        </div>
+        <p id="estado-login" class="estado" role="status"></p>
+        <div class="acciones"><button type="submit" class="btn btn-primario">Ingresar</button></div>
+      </form>
+      <p><a href="index.html">Volver al inicio</a></p>
+    </section>
+  </main>
+  <footer class="pie">🚚 Envíos Express · Conectando destinos en todo Panamá</footer>
+</body>
+
+</html>
